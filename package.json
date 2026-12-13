@@ -1,0 +1,16 @@
+{
+  "name": "n8n-nodes-serpwiz",
+  "version": "1.0.0",
+  "description": "n8n node for SerpWiz: real-time Google Search and Google Maps results ($0.15 per 1,000 queries). A cheaper drop-in for SerpApi and Serper workflows.",
+  "keywords": ["n8n-community-node-package", "n8n", "serp api", "google search", "google maps", "serpwiz", "web scraping", "seo"],
+  "license": "MIT",
+  "homepage": "https://serpwiz.com/docs",
+  "author": { "name": "SerpWiz", "email": "support@serpwiz.com" },
+  "repository": { "type": "git", "url": "git+https://github.com/serpwiz/n8n-nodes-serpwiz.git" },
+  "files": ["credentials", "nodes", "README.md", "LICENSE"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["credentials/SerpWizApi.credentials.js"],
+    "nodes": ["nodes/SerpWiz/SerpWiz.node.js"]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "node": "n8n-nodes-serpwiz.serpWiz",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Data & Storage", "Marketing", "Development"],
+  "resources": {
+    "credentialDocumentation": [{ "url": "https://serpwiz.com/docs/authentication" }],
+    "primaryDocumentation": [{ "url": "https://serpwiz.com/docs" }]
+  }
+}
