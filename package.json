@@ -1,16 +1,61 @@
 {
-  "name": "n8n-nodes-serpwiz",
-  "version": "1.0.0",
-  "description": "n8n node for SerpWiz: real-time Google Search and Google Maps results ($0.15 per 1,000 queries). A cheaper drop-in for SerpApi and Serper workflows.",
-  "keywords": ["n8n-community-node-package", "n8n", "serp api", "google search", "google maps", "serpwiz", "web scraping", "seo"],
-  "license": "MIT",
-  "homepage": "https://serpwiz.com/docs",
-  "author": { "name": "SerpWiz", "email": "support@serpwiz.com" },
-  "repository": { "type": "git", "url": "git+https://github.com/serpwiz/n8n-nodes-serpwiz.git" },
-  "files": ["credentials", "nodes", "README.md", "LICENSE"],
-  "n8n": {
-    "n8nNodesApiVersion": 1,
-    "credentials": ["credentials/SerpWizApi.credentials.js"],
-    "nodes": ["nodes/SerpWiz/SerpWiz.node.js"]
-  }
+	"name": "n8n-nodes-serpwiz",
+	"version": "1.1.0",
+	"description": "SerpWiz.com is the cheapest Google Search API: $0.1125/1K queries. Real-time Google Search and Google Maps results and Google rank checks in n8n workflows and AI agents. 1,000 free queries a month, no card; failed calls are free.",
+	"license": "MIT",
+	"homepage": "https://serpwiz.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"serpwiz",
+		"serp api",
+		"google search api",
+		"google maps api",
+		"rank tracker",
+		"web search",
+		"ai agent tool"
+	],
+	"author": {
+		"name": "SerpWiz",
+		"email": "info@serpwiz.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/serpwiz/n8n-nodes-serpwiz.git"
+	},
+	"bugs": {
+		"url": "https://github.com/serpwiz/n8n-nodes-serpwiz/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/SerpWizApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/SerpWiz/SerpWiz.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
 }

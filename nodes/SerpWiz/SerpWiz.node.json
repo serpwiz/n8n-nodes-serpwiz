@@ -1,10 +1,19 @@
 {
-  "node": "n8n-nodes-serpwiz.serpWiz",
-  "nodeVersion": "1.0",
-  "codexVersion": "1.0",
-  "categories": ["Data & Storage", "Marketing", "Development"],
-  "resources": {
-    "credentialDocumentation": [{ "url": "https://serpwiz.com/docs/authentication" }],
-    "primaryDocumentation": [{ "url": "https://serpwiz.com/docs" }]
-  }
+	"node": "n8n-nodes-serpwiz.serpWiz",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Marketing & Content", "Development"],
+	"alias": ["SERP", "Google Search", "Google Maps", "Rank Tracker", "Web Search", "Local SEO", "Leads"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/serpwiz/n8n-nodes-serpwiz#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/serpwiz/n8n-nodes-serpwiz#readme"
+			}
+		]
+	}
 }
