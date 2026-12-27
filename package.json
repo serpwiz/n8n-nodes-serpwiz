@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-serpwiz",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "SerpWiz.com is the cheapest Google Search API: $0.1125/1K queries. Real-time Google Search and Google Maps results and Google rank checks in n8n workflows and AI agents. 1,000 free queries a month, no card; failed calls are free.",
 	"license": "MIT",
 	"homepage": "https://serpwiz.com",

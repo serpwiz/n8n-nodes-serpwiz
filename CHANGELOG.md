@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Published from GitHub Actions with an npm provenance statement. No code changes from 1.1.0.
+
 ## 1.1.0
 
 - Rewritten in TypeScript on the official n8n node starter layout (`@n8n/node-cli`), compiled to `dist/`.
