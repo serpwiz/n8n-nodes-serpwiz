@@ -1,0 +1,58 @@
+# Publishes n8n-nodes-serpwiz to npm with a provenance statement on every
+# version tag push (e.g. 1.1.1). n8n requires GitHub Actions + provenance for
+# verified community nodes (from May 1 2026).
+#
+# One-time setup on npmjs.com (recommended, no secrets):
+#   Package n8n-nodes-serpwiz -> Settings -> Trusted Publisher -> GitHub Actions
+#   Organization or user: serpwiz | Repository: n8n-nodes-serpwiz | Workflow filename: publish.yml
+# Fallback: a granular npm token with publish rights as the NPM_TOKEN repo secret.
+#
+# Release: bump "version" in package.json on main, then push a tag with the same
+# number, e.g. `git tag 1.1.1 && git push origin 1.1.1`.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Required to mint an OIDC token for npm provenance / trusted publishing.
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Check tag matches package.json version
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if [ "$PKG_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $PKG_VERSION" >&2
+            exit 1
+          fi
+
+      # No lockfile is committed, so install instead of `npm ci`.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Release
+        # In GitHub Actions, `n8n-node release` runs lint and build, then
+        # `npm publish` with NPM_CONFIG_PROVENANCE=true.
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
